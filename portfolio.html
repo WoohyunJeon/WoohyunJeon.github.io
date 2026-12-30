@@ -61,15 +61,15 @@
                 (CNN) based on VGG16, paired with a custom multilayer perceptron (MLP) classifier, to categorize retinal images into five disease stages (0-4).
             </p>        
         
-            <p>I contributed to architecture selection, dataset curation, and model optimization. I co-led the integration of a high-resolution preprocessing pipeline using contrast normalization, 
-                Gaussian blurring, and adaptive cropping. To address class imbalance, we applied undersampling and targeted augmentation (rotation and flipping), generating a balanced dataset of 
-                6000 images per class. I also upgraded my local machine to support GPU-accelerated training.
+            <p>Retinal images were passed through a high-resolution preprocessing pipeline of contrast normalization, Gaussian blurring, and adaptive cropping. To address class imbalance,
+                the team applied undersampling and targeted augmentation (rotation and flipping), producing a balanced dataset of 6000 images per class. My work centred on architecture selection,
+                dataset curation, and the preprocessing pipeline, which I developed jointly with a teammate.
             </p>
 
-            <p> Model improvement focused on hyperparameter tuning, where I shifted from heuristic to systematic optimization, adjusting learning rates, dropout ratios, and normalization layers. 
-                I helped implement a Random Forest baseline for benchmarking and evaluated model performance using internal and external test sets. Final testing accuracy reached 60%, with 
-                stronger classification in late-stage DR classes. Feature map visualizations confirmed that the CNN captured increasingly abstract vascular structures through its convolutional layers.
-            </p>        
+            <p>I also led hyperparameter tuning, moving the team from heuristic adjustments to a systematic search over learning rates, dropout ratios, and normalization layers. A Random Forest
+                baseline was built for benchmarking, and the model was evaluated on both internal and external test sets. Final testing accuracy reached 60%, with the strongest performance on
+                late-stage DR classes. Feature map visualizations confirmed that the CNN captured increasingly abstract vascular structures through its convolutional layers.
+            </p>
         </div>
 
         <div class="portfolio-image">
@@ -88,19 +88,18 @@
     <div class="portfolio-container">
         <div class="portfolio-text">
             <h2>Eötvös Number Analysis - Surface Hydrophobicity Estimation</h2>
-            <p>This project focused on quantifying surface hydrophobicity by analyzing the shape and behavior of a droplet resting on a substrate. Using experimental data extracted from 
-                droplet profile images, I implemented a MATLAB pipeline for polynomial regression (orders 2-8), numerical differentiation, and integration. A total of 22 data points were 
-                processed using least-squares fitting, and curve accuracy was evaluated using the R² coefficient.
-            </p>        
-        
-            <p>Higher-order polynomials (6th and 8th) yielded contact angles exceeding 150°, confirming superhydrophobic behavior. The fitted curves were integrated using the trapezoidal 
-                rule to estimate droplet volume, which was then used to calculate the Eötvös number (Eo ≈ 1.96). This indicated that surface tension forces dominated over gravity, consistent 
-                with the droplet's near-spherical shape.
+            <p>This project quantified the hydrophobicity of a surface from the shape of a droplet resting on it. I built a MATLAB pipeline that fits the droplet profile, extracted as 22 points
+                from images, with least-squares polynomials of orders 2 to 8, then differentiates and integrates the fitted curves. Fit quality was assessed using the R² coefficient.
             </p>
 
-            <p> While higher-order fits improved curvature accuracy, they also introduced overfitting near the data boundaries. I validated the pipeline's consistency by comparing results 
-                across polynomial orders and analyzing fit sensitivity. The full process enabled accurate, repeatable estimates of both contact angle and volume based solely on image-derived geometry.
-            </p>        
+            <p>The slope of each fit at the contact point gives the contact angle. The 6th- and 8th-order fits gave angles above 150°, the threshold for superhydrophobic behaviour. Integrating
+                the fitted profile with the trapezoidal rule gave the droplet volume, from which the Eötvös number was calculated (Eo ≈ 1.96). This shows surface tension dominating over gravity,
+                consistent with the droplet's near-spherical shape.
+            </p>
+
+            <p>Higher-order fits captured the curvature better but began to overfit near the edges of the data, where the contact angle is measured. To check how much the results depended on
+                that choice, I compared contact angle and volume across all polynomial orders. The result is a repeatable way to estimate both quantities from image-derived geometry alone.
+            </p>
         </div>
 
         <div class="portfolio-image">
@@ -124,21 +123,19 @@
     <div class="portfolio-container">
         <div class="portfolio-text">
             <h2>UT Vulcan</h2>
-            <p>Vulcan is a quadcopter reconnaissance drone designed for the 2025 AEAC competition. Its primary objective was to locate and map fire hotspots using infrared detection while 
-                maintaining autonomy and flight stability. The design prioritized simplicity, maneuverability, and rapid data acquisition, using a lightweight airframe to enable speeds 
-                up to 15 m/s and a range of approximately 13 km.
-            </p>        
-        
-            <p>
-                The airframe features a hybrid-frame layout with a carbon fiber mainplate stack and reinforced cross-bracing for torsional stiffness. An onboard NVIDIA Jetson Orin Nano ran 
-                a custom computer vision stack using YOLOv8 and a 160° FOV infrared sensor to detect and localize fire signatures in real time. Localization data was fused with drone 
-                telemetry using an Extended Kalman Filter to continuously generate georeferenced KML files for mission mapping.
+            <p>Vulcan is an autonomous quadcopter reconnaissance drone built for the 2025 AEAC competition, tasked with locating and mapping fire hotspots using infrared detection.
+                The design prioritized simplicity, maneuverability, and rapid data collection; its lightweight airframe allows speeds of up to 15 m/s and a range of approximately 13 km.
             </p>
 
-            <p> I led the mechanical design and manufacturing of Vulcan's airframe, focusing on structural stiffness, low weight, and ease of integration for avionics and propulsion 
-                components. This included designing the cross-braced frame layout, selecting composite materials, fabricating custom mounts, and assembling the complete airframe. I 
-                collaborated closely with the software and electrical teams to ensure accessibility, EMI shielding, and structural robustness throughout testing.
-            </p>        
+            <p>The airframe uses a hybrid-frame layout, with a carbon fiber mainplate stack and reinforced cross-bracing for torsional stiffness. An onboard NVIDIA Jetson Orin Nano runs
+                a custom YOLOv8 vision pipeline on a 160° FOV infrared sensor to detect and localize fire signatures in real time. These detections are fused with flight telemetry
+                through an Extended Kalman Filter to continuously generate georeferenced KML files for mission mapping.
+            </p>
+
+            <p>I manufactured the airframe, with a focus on stiffness, low weight, and straightforward integration of the avionics and propulsion.
+                This covered the cross-braced frame layout, composite material selection, custom mounts, and final assembly. Throughout testing, I worked closely with the software
+                and electrical teams to keep components accessible for maintenance, shield the electronics from EMI, and keep the structure robust.
+            </p>
         </div>
 
         <div class="portfolio-image">
@@ -157,20 +154,18 @@
         <!-- Left Half: Text -->
         <div class="portfolio-text">
             <h2>UT Atlas</h2>
-            <p>Atlas is a hybrid VTOL UAV developed as a subscale prototype for urban air mobility systems in the 2024 AEAC competition. The vehicle featured a quadcopter-fixed-wing 
-                configuration, designed to autonomously transport a simulated four-passenger payload, execute precision landings in constrained environments, and demonstrate 
-                long-range cruise performance with a predicted range of up to 48 km.
-            </p>        
-        
-            <p>The airframe used a twin-boom low-wing layout with a composite-reinforced fuselage and modular booms supporting both the vertical lift rotors and tail surfaces. A 
-                single rear-mounted pusher motor enabled efficient fixed-wing cruise. Custom CFRP box spars and GFRP-clad foam wings ensured sufficient stiffness for high-speed forward 
-                flight and multirotor yaw stability. A full autonomy stack was implemented using a Jetson Nano and Luxonis OAK-D S2 stereo camera, supported by simulation-driven PID 
-                tuning and pose estimation via YOLOv8-based computer vision.
-            </p>    
-            
-            <p>I conducted aerodynamic analysis, cruise and hover performance modeling, and PID tuning in Gazebo simulation. I contributed to the estimation of stall 
-                speed and optimal cruise velocity, evaluated fixed-wing stability through simulation, and supported transition tuning between multirotor and fixed-wing flight. I also 
-                developed flight test procedures to validate transition stability and hover control under varying payload conditions.
+            <p>Atlas is a hybrid VTOL UAV built for the 2024 AEAC competition as a subscale prototype for urban air mobility. Combining a quadcopter with a fixed wing, it was designed
+                to autonomously carry a simulated four-passenger payload, land precisely in constrained spaces, and cruise long distances, with a predicted range of up to 48 km.
+            </p>
+
+            <p>The airframe uses a twin-boom, low-wing layout with a composite-reinforced fuselage. Modular booms carry both the vertical lift rotors and the tail surfaces, and a single
+                rear-mounted pusher motor provides efficient fixed-wing cruise. Custom CFRP box spars and GFRP-clad foam wings give the stiffness needed for high-speed forward flight and
+                stable yaw control in multirotor mode. The autonomy stack runs on a Jetson Nano with a Luxonis OAK-D S2 stereo camera, using YOLOv8-based computer vision for pose estimation.
+            </p>
+
+            <p>My role was on the aerodynamics and flight control side. I carried out the aerodynamic analysis and the cruise and hover performance modeling, including estimates of stall
+                speed and optimal cruise velocity, and tuned the PID controllers in Gazebo simulation, where I also evaluated fixed-wing stability and the transition between multirotor and
+                fixed-wing flight. 
             </p>
         </div>
 
@@ -189,19 +184,19 @@
     <div class="portfolio-container">
         <div class="portfolio-text">
             <h2>UT Cyclone</h2>
-            <p>UT Cyclone is a heavy-lift hexacopter platform developed over multiple years by the UTAT UAS division, evolving into a versatile aerial vehicle for both passenger transport 
-                nd autonomous payload delivery. The drone features a spiral-frame configuration that supports modular composite arms, robust lifting capability, and precise control — enabling 
-                it to perform across diverse AEAC competition roles from drone taxiing to water firefighting missions.
-            </p>        
-        
-            <p> Originally adapted in 2024 as a fallback for the Atlas VTOL concept, Cyclone was configured to carry a 2 kg passenger payload over a 13 km range, achieving a total system mass of 
-                14 kg. In this role, it prioritized mechanical reliability, ease of repair, and autonomous waypoint navigation. The team scored 1st in the on-site technical presentation, and 
-                post-flight, the airframe was restored using prepreg carbon fiber components and hot-swappable spares developed in-house.
-            </p>    
+            <p>UT Cyclone is a heavy-lift hexacopter developed over several years by the UTAT UAS division. It has grown into a versatile platform for both passenger transport and
+                autonomous payload delivery. A spiral-frame configuration with modular composite arms gives it strong lifting capability and precise control, which has let it fill a
+                range of AEAC competition roles, from drone taxi to water firefighting.
+            </p>
 
-            <p>In 2025, Cyclone III was redesigned for aerial firefighting and optimized for performance under heavy load. It featured shortened arms for increased torsional stiffness, a retractable 
-                2.5 L water delivery payload, and a custom plug-based intake mechanism. Enhanced onboard autonomy, powered by a Jetson Orin and computer vision tracking using YOLOv8, enabled accurate 
-                target tank localization and smooth water release. Cyclone's mature platform made it the team's most reliable system for extended autonomous missions.
+            <p>In 2024, Cyclone was adapted as a fallback for the Atlas VTOL concept, configured to carry a 2 kg passenger payload over a 13 km range at a total system mass of 14 kg.
+                For this role the team prioritized mechanical reliability, ease of repair, and autonomous waypoint navigation. The team placed 1st in the on-site technical presentation,
+                and after the flight the airframe was restored using in-house prepreg carbon fiber components and hot-swappable spares.
+            </p>
+
+            <p>In 2025, Cyclone III was redesigned for aerial firefighting and optimized for heavy-load performance. Shortened arms increased torsional stiffness, and the vehicle carried
+                a retractable 2.5 L water payload with a custom plug-based intake mechanism. Onboard autonomy on a Jetson Orin, with YOLOv8-based vision tracking, allowed it to locate
+                the target tank accurately and release water smoothly. As the team's most mature platform, Cyclone was its most reliable system for extended autonomous missions.
             </p>
             
             
@@ -220,10 +215,10 @@
 
     <div class="portfolio-container">
         <div class="portfolio-image">
-            <img src="images/UT_Cyclone_in_flight.jpg" alt="UT Cyclone hexacopter in flight during the 2024 AEAC competition, endurence testing phase.">
+            <img src="images/UT_Cyclone_in_flight.jpg" alt="UT Cyclone hexacopter in flight during the 2024 AEAC competition, endurance testing phase.">
         </div>
         <p> 
-            Cyclone in flight during the 2024 AEAC competition, endurence testing phase.
+            Cyclone in flight during the 2024 AEAC competition, endurance testing phase.
         </p>  
     </div>
 
